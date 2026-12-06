@@ -1,0 +1,674 @@
+{
+  "info": {
+    "_postman_id": "46fa43a9-caff-4eab-a3c1-fe228b165c9b",
+    "name": "SkillNexa Stripe Webhook Integration",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "48228938"
+  },
+  "item": [
+    {
+      "name": "Valid Stripe Checkout Webhook",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "const secret = \"my_test_secret_123456\";",
+              "",
+              "const timestamp = Math.floor(Date.now() / 1000);",
+              "const rawBody = pm.request.body.raw;",
+              "",
+              "const signedPayload = timestamp + \".\" + rawBody;",
+              "",
+              "const signature = CryptoJS.HmacSHA256(",
+              "    signedPayload,",
+              "    secret",
+              ").toString(CryptoJS.enc.Hex);",
+              "",
+              "pm.request.headers.upsert({",
+              "    key: \"Stripe-Signature\",",
+              "    value: `t=${timestamp},v1=${signature}`",
+              "});",
+              "",
+              "console.log(\"Stripe signature generated successfully\");",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n  \"id\": \"evt_test_123\",\r\n  \"type\": \"checkout.session.completed\",\r\n  \"data\": {\r\n    \"object\": {\r\n      \"id\": \"cs_test_123\",\r\n      \"payment_status\": \"paid\",\r\n      \"amount_total\": 2000,\r\n      \"currency\": \"usd\",\r\n      \"customer_details\": {\r\n        \"email\": \"test@example.com\"\r\n      },\r\n      \"metadata\": {\r\n        \"plan\": \"pro\"\r\n      }\r\n    }\r\n  }\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/webhook",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "webhook"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8000/health",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "health"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "valid payment",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "const secret = \"my_test_secret_123456\";",
+              "",
+              "const timestamp = Math.floor(Date.now() / 1000);",
+              "const rawBody = pm.request.body.raw;",
+              "",
+              "const signedPayload = timestamp + \".\" + rawBody;",
+              "",
+              "const signature = CryptoJS.HmacSHA256(",
+              "    signedPayload,",
+              "    secret",
+              ").toString(CryptoJS.enc.Hex);",
+              "",
+              "pm.request.headers.upsert({",
+              "    key: \"Stripe-Signature\",",
+              "    value: `t=${timestamp},v1=${signature}`",
+              "});",
+              "",
+              "console.log(\"Stripe signature generated successfully\");",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": \"evt_test_123\",\r\n  \"type\": \"checkout.session.completed\",\r\n  \"data\": {\r\n    \"object\": {\r\n      \"id\": \"cs_test_123\",\r\n      \"payment_status\": \"paid\",\r\n      \"amount_total\": 2000,\r\n      \"currency\": \"usd\",\r\n      \"customer_details\": {\r\n        \"email\": \"test@example.com\"\r\n      },\r\n      \"metadata\": {\r\n        \"plan\": \"pro\"\r\n      }\r\n    }\r\n  }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/webhook",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "webhook"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Logger Unavailable",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "const secret = \"my_test_secret_123456\";",
+              "",
+              "const timestamp = Math.floor(Date.now() / 1000);",
+              "const rawBody = pm.request.body.raw;",
+              "",
+              "const signedPayload = timestamp + \".\" + rawBody;",
+              "",
+              "const signature = CryptoJS.HmacSHA256(",
+              "    signedPayload,",
+              "    secret",
+              ").toString(CryptoJS.enc.Hex);",
+              "",
+              "pm.request.headers.upsert({",
+              "    key: \"Stripe-Signature\",",
+              "    value: `t=${timestamp},v1=${signature}`",
+              "});",
+              "",
+              "console.log(\"Stripe signature generated successfully\");",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": \"evt_test_123\",\r\n  \"type\": \"checkout.session.completed\",\r\n  \"data\": {\r\n    \"object\": {\r\n      \"id\": \"cs_test_123\",\r\n      \"payment_status\": \"paid\",\r\n      \"amount_total\": 2000,\r\n      \"currency\": \"usd\",\r\n      \"customer_details\": {\r\n        \"email\": \"test@example.com\"\r\n      },\r\n      \"metadata\": {\r\n        \"plan\": \"pro\"\r\n      }\r\n    }\r\n  }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/webhook",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "webhook"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Missing Amount",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "const secret = \"my_test_secret_123456\";",
+              "",
+              "const timestamp = Math.floor(Date.now() / 1000);",
+              "const rawBody = pm.request.body.raw;",
+              "",
+              "const signedPayload = timestamp + \".\" + rawBody;",
+              "",
+              "const signature = CryptoJS.HmacSHA256(",
+              "    signedPayload,",
+              "    secret",
+              ").toString(CryptoJS.enc.Hex);",
+              "",
+              "pm.request.headers.upsert({",
+              "    key: \"Stripe-Signature\",",
+              "    value: `t=${timestamp},v1=${signature}`",
+              "});",
+              "",
+              "console.log(\"Stripe signature generated successfully\");",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": \"evt_missing_amount\",\r\n  \"type\": \"checkout.session.completed\",\r\n  \"data\": {\r\n    \"object\": {\r\n      \"id\": \"cs_missing_amount\",\r\n      \"payment_status\": \"paid\",\r\n      \"currency\": \"usd\",\r\n      \"customer_details\": {\r\n        \"email\": \"test@example.com\"\r\n      },\r\n      \"metadata\": {\r\n        \"plan\": \"pro\"\r\n      }\r\n    }\r\n  }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/webhook",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "webhook"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Ignored Event",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "const secret = \"my_test_secret_123456\";",
+              "",
+              "const timestamp = Math.floor(Date.now() / 1000);",
+              "const rawBody = pm.request.body.raw;",
+              "",
+              "const signedPayload = timestamp + \".\" + rawBody;",
+              "",
+              "const signature = CryptoJS.HmacSHA256(",
+              "    signedPayload,",
+              "    secret",
+              ").toString(CryptoJS.enc.Hex);",
+              "",
+              "pm.request.headers.upsert({",
+              "    key: \"Stripe-Signature\",",
+              "    value: `t=${timestamp},v1=${signature}`",
+              "});",
+              "",
+              "console.log(\"Stripe signature generated successfully\");",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": \"evt_ignored_123\",\r\n  \"type\": \"payment_intent.succeeded\",\r\n  \"data\": {\r\n    \"object\": {}\r\n  }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/webhook",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "webhook"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "unpaid chekout",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "const secret = \"my_test_secret_123456\";",
+              "",
+              "const timestamp = Math.floor(Date.now() / 1000);",
+              "const rawBody = pm.request.body.raw;",
+              "",
+              "const signedPayload = timestamp + \".\" + rawBody;",
+              "",
+              "const signature = CryptoJS.HmacSHA256(",
+              "    signedPayload,",
+              "    secret",
+              ").toString(CryptoJS.enc.Hex);",
+              "",
+              "pm.request.headers.upsert({",
+              "    key: \"Stripe-Signature\",",
+              "    value: `t=${timestamp},v1=${signature}`",
+              "});",
+              "",
+              "console.log(\"Stripe signature generated successfully\");",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": \"evt_test_123\",\r\n  \"type\": \"checkout.session.completed\",\r\n  \"data\": {\r\n    \"object\": {\r\n      \"id\": \"cs_test_123\",\r\n      \"payment_status\": \"paid\",\r\n      \"amount_total\": 2000,\r\n      \"currency\": \"usd\",\r\n      \"customer_details\": {\r\n        \"email\": \"test@example.com\"\r\n      },\r\n      \"metadata\": {\r\n        \"plan\": \"pro\"\r\n      }\r\n    }\r\n  }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/webhook",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "webhook"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Invalid Signature",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "const secret = \"my_test_secret_123456\";",
+              "",
+              "const timestamp = Math.floor(Date.now() / 1000);",
+              "const rawBody = pm.request.body.raw;",
+              "",
+              "const signedPayload = timestamp + \".\" + rawBody;",
+              "",
+              "const signature = CryptoJS.HmacSHA256(",
+              "    signedPayload,",
+              "    secret",
+              ").toString(CryptoJS.enc.Hex);",
+              "",
+              "pm.request.headers.upsert({",
+              "    key: \"Stripe-Signature\",",
+              "    value: `t=${timestamp},v1=${signature}`",
+              "});",
+              "",
+              "console.log(\"Stripe signature generated successfully\");",
+              "pm.request.headers.upsert({",
+              "    key: \"Stripe-Signature\",",
+              "    value: \"t=1234567890,v1=invalid\"",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": \"evt_test_123\",\r\n  \"type\": \"checkout.session.completed\",\r\n  \"data\": {\r\n    \"object\": {\r\n      \"id\": \"cs_test_123\",\r\n      \"payment_status\": \"paid\",\r\n      \"amount_total\": 2000,\r\n      \"currency\": \"usd\",\r\n      \"customer_details\": {\r\n        \"email\": \"test@example.com\"\r\n      },\r\n      \"metadata\": {\r\n        \"plan\": \"pro\"\r\n      }\r\n    }\r\n  }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/webhook",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "webhook"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Stale Signature",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const secret = \"my_test_secret_123456\";",
+              "const timestamp = Math.floor(Date.now() / 1000) - 600;",
+              "const rawBody = pm.request.body.raw;",
+              "",
+              "const signature = CryptoJS.HmacSHA256(",
+              "    timestamp + \".\" + rawBody,",
+              "    secret",
+              ").toString(CryptoJS.enc.Hex);",
+              "",
+              "pm.request.headers.upsert({",
+              "    key: \"Stripe-Signature\",",
+              "    value: `t=${timestamp},v1=${signature}`",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": \"evt_test_123\",\r\n  \"type\": \"checkout.session.completed\",\r\n  \"data\": {\r\n    \"object\": {\r\n      \"id\": \"cs_test_123\",\r\n      \"payment_status\": \"paid\",\r\n      \"amount_total\": 2000,\r\n      \"currency\": \"usd\",\r\n      \"customer_details\": {\r\n        \"email\": \"test@example.com\"\r\n      },\r\n      \"metadata\": {\r\n        \"plan\": \"pro\"\r\n      }\r\n    }\r\n  }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/webhook",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "webhook"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Missing Signature",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.request.headers.remove(\"Stripe-Signature\");"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": \"evt_test_123\",\r\n  \"type\": \"checkout.session.completed\",\r\n  \"data\": {\r\n    \"object\": {\r\n      \"id\": \"cs_test_123\",\r\n      \"payment_status\": \"paid\",\r\n      \"amount_total\": 2000,\r\n      \"currency\": \"usd\",\r\n      \"customer_details\": {\r\n        \"email\": \"test@example.com\"\r\n      },\r\n      \"metadata\": {\r\n        \"plan\": \"pro\"\r\n      }\r\n    }\r\n  }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/webhook",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "webhook"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Malformed JSON",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const secret = \"my_test_secret_123456\";",
+              "const timestamp = Math.floor(Date.now() / 1000);",
+              "const rawBody = pm.request.body.raw;",
+              "",
+              "const signature = CryptoJS.HmacSHA256(",
+              "    timestamp + \".\" + rawBody,",
+              "    secret",
+              ").toString(CryptoJS.enc.Hex);",
+              "",
+              "pm.request.headers.upsert({",
+              "    key: \"Stripe-Signature\",",
+              "    value: `t=${timestamp},v1=${signature}`",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"id\":\"evt_test_123\",\"type\":",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/webhook",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "webhook"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "valid payment Copy",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "const secret = \"my_test_secret_123456\";",
+              "",
+              "const timestamp = Math.floor(Date.now() / 1000);",
+              "const rawBody = pm.request.body.raw;",
+              "",
+              "const signedPayload = timestamp + \".\" + rawBody;",
+              "",
+              "const signature = CryptoJS.HmacSHA256(",
+              "    signedPayload,",
+              "    secret",
+              ").toString(CryptoJS.enc.Hex);",
+              "",
+              "pm.request.headers.upsert({",
+              "    key: \"Stripe-Signature\",",
+              "    value: `t=${timestamp},v1=${signature}`",
+              "});",
+              "",
+              "console.log(\"Stripe signature generated successfully\");",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": \"evt_test_123\",\r\n  \"type\": \"checkout.session.completed\",\r\n  \"data\": {\r\n    \"object\": {\r\n      \"id\": \"cs_test_123\",\r\n      \"payment_status\": \"paid\",\r\n      \"amount_total\": 2000,\r\n      \"currency\": \"usd\",\r\n      \"customer_details\": {\r\n        \"email\": \"test@example.com\"\r\n      },\r\n      \"metadata\": {\r\n        \"plan\": \"pro\"\r\n      }\r\n    }\r\n  }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/webhook",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "webhook"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
